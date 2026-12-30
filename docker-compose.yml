@@ -4,8 +4,11 @@ services:
     build: # Instead of using an existing Docker image, we’ll build one using the instructions below, based on php:apache with additional extensions for database connectivity
       context: .
       dockerfile_inline: |
-          FROM php:apache
-          RUN docker-php-ext-install pdo pdo_mysql 
+        FROM php:apache
+        RUN apt-get update && apt-get install -y libpng-dev libjpeg-dev libwebp-dev libfreetype6-dev \
+          && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
+          && docker-php-ext-install pdo pdo_mysql gd \
+          && rm -rf /var/lib/apt/lists/*
     restart: unless-stopped # Allows the container to automatically restart on failure unless manually stopped
     ports:
       - 127.0.0.1:8000:80 # Maps internal port 80 (Apache default) to external port 8000, allowing access via browser at http://localhost:8000. The "127.0.0.1" prefix restricts access to local machine only
