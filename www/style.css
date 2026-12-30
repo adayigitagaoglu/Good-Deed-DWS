@@ -47,7 +47,7 @@ body {
     padding: 0 24px;
 }
 
-/* Üst Menü */
+/* top menu */
 .navbar {
     position: sticky;
     top: 0;
@@ -115,7 +115,7 @@ body {
     font-weight: 600;
 }
 
-/* Başlık Alanı */
+/* heading */
 .hero {
     padding: 40px 0 26px;
 }
@@ -136,7 +136,7 @@ body {
     max-width: 580px;
 }
 
-/* Ana Grid */
+/* main Grid */
 .grid-layout {
     display: grid;
     grid-template-columns: 1fr 1.6fr;
@@ -155,7 +155,7 @@ body {
     }
 }
 
-/* Ana Kartlar */
+/* main cards */
 .card {
     background-color: var(--card);
     border: 1.5px solid var(--line-strong);
@@ -174,7 +174,7 @@ body {
     border-bottom: 1px dashed var(--line);
 }
 
-/* Formlar */
+/* forms */
 .form {
     display: flex;
     flex-direction: column;
@@ -218,7 +218,7 @@ body {
     border-color: var(--plum);
 }
 
-/* Ana Buton */
+/* main button */
 .btn {
     background-color: var(--plum);
     color: #fffdf9;
@@ -238,7 +238,7 @@ body {
     background-color: var(--plum-dark);
 }
 
-/* Bildirim Kutuları */
+/* notification */
 .alert {
     padding: 12px 16px;
     border-radius: 8px;
@@ -259,7 +259,7 @@ body {
     border: 1.5px solid var(--rose-line);
 }
 
-/* Görev Kartları */
+/* task cards */
 .task-list {
     display: flex;
     flex-direction: column;
@@ -327,7 +327,7 @@ body {
     justify-content: flex-end;
 }
 
-/* Tablolar */
+/* tables */
 .data-table {
     width: 100%;
     border-collapse: collapse;
@@ -368,7 +368,7 @@ body {
     background-color: var(--card-hover);
 }
 
-/* Silme Butonu */
+/* delete button */
 .inline-form {
     display: inline;
 }
@@ -404,4 +404,126 @@ body {
     font-family: "IBM Plex Mono", monospace;
     color: #8b8294;
     font-size: 0.78rem;
+}
+
+/* top menu */
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-pill {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background-color: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+}
+
+.role-tag {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: var(--plum-soft);
+    color: var(--plum-dark);
+    font-weight: 600;
+}
+
+.role-tag.admin {
+    background-color: var(--ink);
+    color: #fffdf9;
+}
+
+.nav-btn {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--line);
+    background-color: var(--card);
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.nav-btn:hover {
+    background-color: var(--card-hover);
+    border-color: var(--plum-border);
+}
+
+.nav-btn.primary {
+    background-color: var(--plum);
+    border-color: var(--plum-dark);
+    color: #fffdf9;
+}
+
+.nav-btn.primary:hover {
+    background-color: var(--plum-dark);
+}
+
+/* login-register cards */
+.auth-wrapper {
+    max-width: 460px;
+    margin: 44px auto 20px;
+}
+
+.auth-subtitle {
+    color: var(--ink-muted);
+    font-size: 0.93rem;
+    margin: -10px 0 18px;
+}
+
+.auth-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    text-align: center;
+}
+
+.auth-footer a {
+    color: var(--plum);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.demo-box {
+    margin-top: 20px;
+    padding: 12px 14px;
+    background-color: var(--card-inner);
+    border: 1.5px dashed var(--plum-border);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+}
+
+.demo-box strong {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    color: var(--plum-dark);
+    margin-bottom: 6px;
+}
+
+.demo-box code {
+    font-family: "IBM Plex Mono", monospace;
+    background-color: var(--plum-soft);
+    color: var(--ink);
+    padding: 1px 5px;
+    border-radius: 4px;
 }
