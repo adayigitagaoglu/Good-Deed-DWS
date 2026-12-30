@@ -1,0 +1,407 @@
+:root {
+    --paper: #f4f1ea;
+    --paper-dot: #dcd5c9;
+    --card: #fffdf9;
+    --card-inner: #faf7f2;
+    --card-hover: #f5f0f9;
+
+    --ink: #241d2c;
+    --ink-muted: #655c70;
+    --line: #d8d0c5;
+    --line-strong: #2b2236;
+
+    --plum: #5f437e;
+    --plum-dark: #493164;
+    --plum-soft: #ede6f5;
+    --plum-border: #b8a3cf;
+
+    --rose-bg: #fbf0f2;
+    --rose-ink: #9e354a;
+    --rose-line: #e4bfc7;
+
+    --sage-bg: #edf4ef;
+    --sage-ink: #2d6247;
+    --sage-line: #bdd7c6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Üst Menü */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(244, 241, 234, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--line-strong);
+    padding: 16px 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand {
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand::before {
+    content: "✦";
+    font-style: normal;
+    font-size: 1.05rem;
+    color: var(--plum);
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-links a {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.nav-links a:hover {
+    color: var(--ink);
+    background-color: var(--card);
+    border-color: var(--line);
+}
+
+.nav-links a.active {
+    background-color: var(--plum-soft);
+    color: var(--plum-dark);
+    border-color: var(--plum-border);
+    font-weight: 600;
+}
+
+/* Başlık Alanı */
+.hero {
+    padding: 40px 0 26px;
+}
+
+.hero h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 2.35rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: var(--ink-muted);
+    font-size: 1rem;
+    max-width: 580px;
+}
+
+/* Ana Grid */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 28px;
+    align-items: start;
+}
+
+@media (max-width: 840px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Ana Kartlar */
+.card {
+    background-color: var(--card);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 26px;
+}
+
+.card h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
+}
+
+/* Formlar */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-top: 6px;
+}
+
+.form input,
+.form select,
+.form textarea {
+    width: 100%;
+    padding: 11px 13px;
+    background-color: var(--card-inner);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+    color: #9a91a3;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--plum);
+}
+
+/* Ana Buton */
+.btn {
+    background-color: var(--plum);
+    color: #fffdf9;
+    border: 1.5px solid var(--plum-dark);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background-color 0.16s ease;
+}
+
+.btn:hover {
+    background-color: var(--plum-dark);
+}
+
+/* Bildirim Kutuları */
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.alert.success {
+    background-color: var(--sage-bg);
+    color: var(--sage-ink);
+    border: 1.5px solid var(--sage-line);
+}
+
+.alert.error {
+    background-color: var(--rose-bg);
+    color: var(--rose-ink);
+    border: 1.5px solid var(--rose-line);
+}
+
+/* Görev Kartları */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.task-item {
+    background-color: var(--card-inner);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.task-item:hover {
+    background-color: var(--card-hover);
+    border-color: var(--plum-border);
+}
+
+.task-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.badge {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--plum-soft);
+    color: var(--plum-dark);
+    border: 1px solid #cbbce0;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.date {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.77rem;
+    color: var(--ink-muted);
+}
+
+.task-item h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+}
+
+.task-item p {
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+}
+
+.task-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Tablolar */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+.data-table th {
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.data-table td:first-child {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr {
+    transition: background-color 0.16s ease;
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--card-hover);
+}
+
+/* Silme Butonu */
+.inline-form {
+    display: inline;
+}
+
+.btn-danger {
+    background-color: transparent;
+    color: var(--rose-ink);
+    border: 1.5px solid var(--rose-line);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-danger:hover {
+    background-color: var(--rose-ink);
+    border-color: var(--rose-ink);
+    color: #fffdf9;
+}
+
+.empty-state {
+    color: var(--ink-muted);
+    font-style: italic;
+    padding: 12px 0;
+}
+
+.footer {
+    text-align: center;
+    padding: 40px 0 30px;
+    font-family: "IBM Plex Mono", monospace;
+    color: #8b8294;
+    font-size: 0.78rem;
+}
